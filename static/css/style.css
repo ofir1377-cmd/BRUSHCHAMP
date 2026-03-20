@@ -1,0 +1,137 @@
+/* BrushChamp styles */
+
+body {
+  background-color: #f0f4ff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar */
+.navbar-brand {
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+}
+
+/* Child avatar (large) */
+.child-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #4f46e5;
+}
+
+.child-avatar-placeholder {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* Child avatar (small, list view) */
+.child-avatar-sm {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #4f46e5;
+}
+
+.child-avatar-placeholder-sm {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Streak cards */
+.streak-card {
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  transition: transform 0.15s;
+}
+
+.streak-card:hover {
+  transform: translateY(-2px);
+}
+
+.streak-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.streak-blue  { background: #e0e7ff; color: #3730a3; }
+.streak-orange { background: #fff7ed; color: #c2410c; }
+.streak-gold  { background: #fef9c3; color: #92400e; }
+
+/* Session dots on home */
+.session-dot {
+  font-size: 1.1rem;
+  opacity: 0.25;
+  transition: opacity 0.2s;
+}
+
+.session-dot.done {
+  opacity: 1;
+}
+
+/* Log page buttons */
+.btn-log {
+  font-size: 1rem;
+  padding: 10px 6px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.log-card {
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+/* Chart */
+.chart-wrapper {
+  position: relative;
+  height: 260px;
+}
+
+/* Legend */
+.legend-box {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+/* Progress trail SVG */
+.trail-svg {
+  width: 100%;
+  height: auto;
+  max-height: 310px;
+  display: block;
+  border-radius: 12px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 576px) {
+  .streak-badge { font-size: 0.75rem; }
+  h4 { font-size: 1.1rem; }
+  .trail-svg { max-height: 200px; }
+}

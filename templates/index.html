@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}BrushChamp – דף הבית{% endblock %}
+
+{% block content %}
+
+{% if not children %}
+<div class="text-center py-5">
+  <div class="display-1">🦷</div>
+  <h2 class="mt-3">ברוכים הבאים ל-BrushChamp!</h2>
+  <p class="text-muted">התחל על ידי הוספת ילד/ה</p>
+  <a href="{{ url_for('children.add_child') }}" class="btn btn-primary btn-lg mt-2">
+    + הוסף ילד/ה
+  </a>
+</div>
+{% else %}
+
+<!-- Streak cards -->
+<div class="row g-3 mb-4">
+  {% for child in children %}
+  {% set streak = streaks[child.id] %}
+  {% set today = today_map[child.id] %}
+  <div class="col-6 col-md-4 col-lg-3">
+    <div class="card streak-card text-center h-100 {% if streak >= 3 %}border-warning{% endif %}">
+      <div class="card-body p-2">
+        {% if child.photo_filename %}
+          <img
+            src="{{ url_for('static', filename='uploads/' ~ child.photo_filename) }}"
+            class="child-avatar mb-2"
+            alt="{{ child.name }}"
+          />
+        {% else %}
+          <div class="child-avatar-placeholder mb-2">{{ child.name[0] }}</div>
+        {% endif %}
+
+        <h6 class="card-title mb-1">{{ child.name }}</h6>
+
+        <div class="streak-badge {% if streak >= 7 %}streak-gold{% elif streak >= 3 %}streak-orange{% else %}streak-blue{% endif %}">
+          {% if streak >= 3 %}🔥{% endif %}
+          {{ streak }} ימים
+        </div>
+
+        <div class="mt-2 d-flex justify-content-center gap-1">
+          <span class="session-dot {% if 'morning' in today %}done{% endif %}" title="בוקר">☀️</span>
+          <span class="session-dot {% if 'evening' in today %}done{% endif %}" title="ערב">🌙</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Quick log button -->
+<div class="text-center mb-4">
+  <a href="{{ url_for('brushing.log_page') }}" class="btn btn-success btn-lg px-5">
+    🦷 דווח על צחצוח
+  </a>
+</div>
+
+<!-- Progress Path -->
+<div class="card shadow-sm mb-4">
+  <div class="card-header fw-bold">🗺️ מפת ההתקדמות – יעד: 30 ימים רצף</div>
+  <div class="card-body p-2">
+    <svg id="trailSvg" viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg" class="trail-svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5BBDE8"/>
+          <stop offset="100%" stop-color="#CBE9F7"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Sky -->
+      <rect width="820" height="310" fill="url(#skyGrad)"/>
+
+      <!-- Sun -->
+      <circle cx="752" cy="50" r="22" fill="#FCD34D"/>
+      <circle cx="752" cy="50" r="28" fill="#FDE68A" opacity="0.4"/>
+
+      <!-- Background mountains -->
+      <polygon points="0,295 95,125 190,295"   fill="#94A3B8"/>
+      <polygon points="140,295 265,88 390,295"  fill="#64748B"/>
+      <polygon points="265,88 250,114 280,114"  fill="white" opacity="0.85"/>
+      <polygon points="520,295 640,102 760,295" fill="#94A3B8"/>
+      <polygon points="670,295 785,76 900,295"  fill="#64748B"/>
+      <polygon points="785,76 770,104 800,104"  fill="white" opacity="0.85"/>
+
+      <!-- Green foreground hills -->
+      <ellipse cx="130" cy="300" rx="195" ry="56" fill="#22C55E"/>
+      <ellipse cx="500" cy="300" rx="205" ry="50" fill="#16A34A"/>
+      <ellipse cx="775" cy="300" rx="165" ry="46" fill="#15803D"/>
+      <rect y="295" width="820" height="15" fill="#15803D"/>
+
+      <!-- Trees near start -->
+      <g transform="translate(68,242)">
+        <rect x="-3" y="9" width="5" height="13" fill="#92400E"/>
+        <polygon points="0,-7 -11,11 11,11"  fill="#16A34A"/>
+        <polygon points="0,-15 -7,4 7,4"    fill="#22C55E"/>
+      </g>
+      <g transform="translate(105,235)">
+        <rect x="-3" y="9" width="5" height="13" fill="#92400E"/>
+        <polygon points="0,-7 -10,11 10,11"  fill="#15803D"/>
+        <polygon points="0,-15 -6,4 6,4"    fill="#16A34A"/>
+      </g>
+
+      <!-- Trees in the valley -->
+      <g transform="translate(352,216)">
+        <rect x="-3" y="9" width="5" height="13" fill="#92400E"/>
+        <polygon points="0,-7 -10,11 10,11"  fill="#16A34A"/>
+        <polygon points="0,-15 -6,4 6,4"    fill="#22C55E"/>
+      </g>
+      <g transform="translate(384,224)">
+        <rect x="-3" y="9" width="5" height="13" fill="#92400E"/>
+        <polygon points="0,-7 -10,11 10,11"  fill="#15803D"/>
+        <polygon points="0,-15 -6,4 6,4"    fill="#16A34A"/>
+      </g>
+      <g transform="translate(432,220)">
+        <rect x="-3" y="9" width="5" height="13" fill="#92400E"/>
+        <polygon points="0,-7 -10,11 10,11"  fill="#16A34A"/>
+        <polygon points="0,-15 -6,4 6,4"    fill="#22C55E"/>
+      </g>
+
+      <!-- Clouds -->
+      <g opacity="0.9">
+        <ellipse cx="138" cy="60"  rx="33" ry="16" fill="white"/>
+        <ellipse cx="165" cy="52"  rx="26" ry="18" fill="white"/>
+        <ellipse cx="114" cy="64"  rx="20" ry="13" fill="white"/>
+      </g>
+      <g opacity="0.85">
+        <ellipse cx="455" cy="36"  rx="28" ry="14" fill="white"/>
+        <ellipse cx="480" cy="30"  rx="22" ry="16" fill="white"/>
+        <ellipse cx="433" cy="40"  rx="18" ry="12" fill="white"/>
+      </g>
+
+      <!-- Trail shadow -->
+      <path d="M 40 274 C 162 274, 202 159, 292 159 C 382 159, 422 249, 512 249 C 602 249, 647 99, 737 99 L 792 99"
+            fill="none" stroke="#5C3D0A" stroke-width="13" stroke-linecap="round" opacity="0.25"/>
+
+      <!-- Trail main (referenced by GSAP) -->
+      <path id="trailPath"
+            d="M 40 270 C 162 270, 202 155, 292 155 C 382 155, 422 245, 512 245 C 602 245, 647 95, 737 95 L 792 95"
+            fill="none" stroke="#C97C2E" stroke-width="9" stroke-linecap="round"/>
+
+      <!-- Trail dash overlay -->
+      <path d="M 40 270 C 162 270, 202 155, 292 155 C 382 155, 422 245, 512 245 C 602 245, 647 95, 737 95 L 792 95"
+            fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5"
+            stroke-dasharray="9 10" stroke-linecap="round"/>
+
+      <!-- Start flag -->
+      <text x="14" y="268" font-size="22">🏁</text>
+
+      <!-- Goal trophy -->
+      <text x="793" y="86" font-size="22">🏆</text>
+
+      <!-- Milestones (added by JS) -->
+      <g id="trailMilestones"/>
+
+      <!-- Avatars (added by JS) -->
+      <g id="trailAvatars"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Timeline chart -->
+<div class="card shadow-sm">
+  <div class="card-header fw-bold">📅 ציר זמן – 14 ימים אחרונים</div>
+  <div class="card-body">
+    <div class="chart-wrapper">
+      <canvas id="timelineChart"></canvas>
+    </div>
+    <div class="chart-legend mt-3 d-flex flex-wrap gap-3 justify-content-center">
+      <span><span class="legend-box bg-success"></span> שלם (בוקר + ערב)</span>
+      <span><span class="legend-box bg-warning"></span> חלקי</span>
+      <span><span class="legend-box bg-light border"></span> לא צחצח</span>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    initTimelineChart("timelineChart");
+    initProgressPath();
+  });
+</script>
+{% endblock %}

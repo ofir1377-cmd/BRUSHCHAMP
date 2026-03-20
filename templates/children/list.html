@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}BrushChamp – ילדים{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h4 class="mb-0">👦 ניהול ילדים</h4>
+  <a href="{{ url_for('children.add_child') }}" class="btn btn-primary btn-sm">+ הוסף</a>
+</div>
+
+{% if not children %}
+  <p class="text-muted text-center py-4">אין ילדים עדיין.</p>
+{% else %}
+<div class="list-group">
+  {% for child in children %}
+  <div class="list-group-item d-flex align-items-center gap-3">
+    {% if child.photo_filename %}
+      <img
+        src="{{ url_for('static', filename='uploads/' ~ child.photo_filename) }}"
+        class="child-avatar-sm"
+        alt="{{ child.name }}"
+      />
+    {% else %}
+      <div class="child-avatar-placeholder-sm">{{ child.name[0] }}</div>
+    {% endif %}
+
+    <span class="fw-bold flex-grow-1">{{ child.name }}</span>
+
+    <a href="{{ url_for('children.edit_child', child_id=child.id) }}" class="btn btn-outline-secondary btn-sm">עריכה</a>
+
+    <form method="POST" action="{{ url_for('children.delete_child', child_id=child.id) }}"
+          onsubmit="return confirm('למחוק את {{ child.name }}?')">
+      <button type="submit" class="btn btn-outline-danger btn-sm">מחק</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

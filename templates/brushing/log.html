@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}BrushChamp – דיווח צחצוח{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h4 class="mb-0">🦷 דיווח צחצוח</h4>
+  <input type="date" id="logDate" class="form-control form-control-sm w-auto" value="{{ today }}" max="{{ today }}" />
+</div>
+
+{% if not children %}
+  <p class="text-muted text-center py-4">אין ילדים עדיין. <a href="{{ url_for('children.add_child') }}">הוסף ילד/ה</a></p>
+{% else %}
+<div class="row g-3" id="childCards">
+  {% for child in children %}
+  <div class="col-12 col-sm-6 col-md-4" id="child-card-{{ child.id }}">
+    <div class="card h-100 log-card">
+      <div class="card-body text-center p-3">
+        {% if child.photo_filename %}
+          <img
+            src="{{ url_for('static', filename='uploads/' ~ child.photo_filename) }}"
+            class="child-avatar mb-2"
+            alt="{{ child.name }}"
+          />
+        {% else %}
+          <div class="child-avatar-placeholder mb-2">{{ child.name[0] }}</div>
+        {% endif %}
+
+        <h5 class="card-title">{{ child.name }}</h5>
+
+        <div class="d-flex gap-2 justify-content-center mt-3">
+          <button
+            class="btn btn-log flex-fill {% if 'morning' in today_map[child.id] %}btn-success{% else %}btn-outline-warning{% endif %}"
+            data-child="{{ child.id }}"
+            data-time="morning"
+            onclick="toggleBrush(this)"
+          >
+            ☀️ בוקר
+          </button>
+          <button
+            class="btn btn-log flex-fill {% if 'evening' in today_map[child.id] %}btn-success{% else %}btn-outline-secondary{% endif %}"
+            data-child="{{ child.id }}"
+            data-time="evening"
+            onclick="toggleBrush(this)"
+          >
+            🌙 ערב
+          </button>
+        </div>
+
+        <div class="streak-info mt-3 text-muted small" id="streak-{{ child.id }}">
+          <!-- populated by JS after page load -->
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Load current streaks
+    fetch("/api/stats")
+      .then(r => r.json())
+      .then(data => {
+        data.datasets.forEach(ds => {
+          const el = document.getElementById("streak-" + ds.child_id);
+          if (el) {
+            el.textContent = `רצף: ${ds.streak} ימים ${ds.streak >= 3 ? "🔥" : ""}`;
+          }
+        });
+      });
+  });
+</script>
+{% endblock %}
